@@ -1,0 +1,186 @@
+/* ===================================== */
+/* CACTUS HAVEN - MINIMAL GARDEN THEME  */
+/* ===================================== */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+body{
+  background:#f4f8f4;
+  color:#2f3e2f;
+}
+
+/* NAV */
+nav{
+  background:#ffffff;
+  padding:20px 60px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #dce8dc;
+  position:sticky;
+  top:0;
+  z-index:999;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:bold;
+  letter-spacing:2px;
+  color:#2f6b3e;
+}
+
+.logo::before{
+  content:"🌿 ";
+}
+
+nav a{
+  text-decoration:none;
+  margin-left:25px;
+  color:#4c5f4c;
+  transition:.3s;
+}
+
+nav a:hover{
+  color:#2f6b3e;
+}
+
+.badge{
+  background:#2f6b3e;
+  color:white;
+  border-radius:50%;
+  padding:2px 8px;
+  font-size:12px;
+}
+
+/* HERO */
+.hero{
+  height:90vh;
+  background:url("https://images.unsplash.com/photo-1525498128493-380d1990a112") center/cover no-repeat;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.hero-overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(255,255,255,0.6);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.hero-center{
+  text-align:center;
+  max-width:700px;
+}
+
+.hero-center h1{
+  font-size:48px;
+  color:#2f6b3e;
+  margin-bottom:20px;
+}
+
+.hero-center p{
+  font-size:18px;
+  margin-bottom:30px;
+  color:#3d4f3d;
+}
+
+button{
+  background:#2f6b3e;
+  color:white;
+  border:none;
+  padding:12px 30px;
+  border-radius:25px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+button:hover{
+  background:#1f4d2c;
+}
+
+/* CONTAINER */
+.container{
+  max-width:1200px;
+  margin:auto;
+  padding:80px 40px;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+}
+
+/* CARD */
+.card{
+  background:#ffffff;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 5px 20px rgba(0,0,0,0.05);
+  transition:.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+}
+
+.product-img{
+  width:100%;
+  height:250px;
+  object-fit:cover;
+}
+
+.card-content{
+  padding:20px;
+}
+
+input, textarea, select{
+  width:100%;
+  padding:10px;
+  margin:10px 0;
+  border:1px solid #cfe3cf;
+  border-radius:8px;
+}
+
+/* FOOTER */
+.footer{
+  text-align:center;
+  padding:40px;
+  border-top:1px solid #dce8dc;
+  margin-top:60px;
+  color:#5c6f5c;
+}
+
+/* STATUS MESSAGE */
+.luxury-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.3);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+}
+
+.luxury-box{
+  background:white;
+  padding:40px 60px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+.luxury-icon{
+  font-size:40px;
+  margin-bottom:10px;
+}

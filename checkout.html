@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Checkout | RITTIKRAI</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<div class="container">
+  <div class="card" style="padding:40px;max-width:700px;margin:auto;">
+    <h2 style="color:#d4af37;">Secure Checkout</h2>
+
+    <h3>ข้อมูลจัดส่ง</h3>
+    <input type="text" id="fullname" placeholder="ชื่อ-นามสกุล">
+    <input type="text" id="address" placeholder="ที่อยู่จัดส่ง">
+    <input type="text" id="phone" placeholder="เบอร์โทรศัพท์">
+
+    <hr style="margin:30px 0;">
+
+    <h3>เลือกช่องทางการชำระเงิน</h3>
+    <select id="payment-method" onchange="togglePaymentMethod()">
+      <option value="card">💳 บัตรเครดิต / เดบิต</option>
+      <option value="bank">🏦 โอนผ่านธนาคาร</option>
+      <option value="promptpay">📱 PromptPay</option>
+      <option value="cod">💵 เก็บเงินปลายทาง (COD)</option>
+    </select>
+
+    <!-- CARD -->
+    <div id="card-section" class="payment-section">
+      <input type="text" id="card" placeholder="เลขบัตรเครดิต">
+      <input type="text" placeholder="MM/YY">
+      <input type="text" placeholder="CVV">
+    </div>
+
+    <!-- BANK -->
+    <div id="bank-section" class="payment-section" style="display:none;">
+      <p>โอนเงินไปที่:</p>
+      <p>ธนาคารกสิกรไทย</p>
+      <p>เลขบัญชี: 123-456-7890</p>
+      <p>ชื่อบัญชี: RITTIKRAI STORE</p>
+      <p>หลังโอนกรุณาแนบสลิป (จำลอง)</p>
+    </div>
+
+    <!-- PROMPTPAY -->
+    <div id="promptpay-section" class="payment-section" style="display:none;">
+      <p>สแกน QR เพื่อชำระเงิน</p>
+      <img src="https://promptpay.io/0812345678/1000.png" width="200">
+      <p>เบอร์ PromptPay: 098-737-3452 ฤทธิไกร ครุฑสุวรรณ</p>
+    </div>
+
+    <!-- COD -->
+    <div id="cod-section" class="payment-section" style="display:none;">
+      <p>ชำระเงินเมื่อได้รับสินค้า</p>
+      <p>มีค่าบริการเพิ่ม 50 บาท</p>
+    </div>
+
+    <br><br>
+    <button onclick="processPayment()">ยืนยันการสั่งซื้อ</button>
+
+  </div>
+</div>
+
+</body>
+</html>

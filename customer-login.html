@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Customer Login | RITTIKRAI</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<div class="container">
+  <div class="card" style="max-width:400px;margin:auto;padding:40px;text-align:center;">
+    <h2 style="color:#d4af37;">Customer Login</h2>
+
+    <input type="text" id="customer-email">
+    <input type="password" id="customer-password">
+
+    <button onclick="customerLogin()">Login</button>
+
+    <p style="margin-top:20px;">
+      ยังไม่มีบัญชี?
+      <span onclick="customerRegister()" style="color:#d4af37;cursor:pointer;">
+        สมัครสมาชิก
+      </span>
+    </p>
+  </div>
+</div>
+
+</body>
+</html>

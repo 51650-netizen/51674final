@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>RITTIKRAI Cart</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="script.js"></script>
+<style>
+.cart-container{
+  max-width:1000px;
+  margin:120px auto;
+  padding:20px;
+}
+
+.cart-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#111;
+  border:1px solid #d4af37;
+  border-radius:12px;
+  padding:20px;
+  margin-bottom:20px;
+}
+
+.cart-left{
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+
+.cart-left img{
+  width:120px;
+  border-radius:10px;
+}
+
+.qty-control{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-top:10px;
+}
+
+.qty-control button{
+  background:#d4af37;
+  border:none;
+  padding:5px 12px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.summary-box{
+  margin-top:40px;
+  text-align:right;
+}
+
+.summary-box h2{
+  color:#d4af37;
+}
+
+.cart-actions{
+  margin-top:20px;
+  display:flex;
+  justify-content:flex-end;
+  gap:20px;
+}
+
+.btn-gold{
+  background:#d4af37;
+  border:none;
+  padding:12px 25px;
+  cursor:pointer;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<a href="index.html" class="logo">CACTUS HAVEN</a>
+<div>
+<a href="index.html">Home</a>
+<a href="products.html">Collections</a>
+<a href="cart.html">Cart <span id="badge" class="badge">0</span></a>
+<a href="customer-login.html">Log out</a>
+<a href="login.html">Admin</a>
+</div>
+</nav>
+
+<div class="cart-container">
+  <h1 style="color:#d4af37;">Your Shopping Cart</h1>
+
+  <div id="cart-items"></div>
+
+  <div class="summary-box">
+    <h2 id="total-price">Total: ฿0</h2>
+
+    <div class="cart-actions">
+      <button class="btn-gold" onclick="clearCart()">Clear Cart</button>
+      <button class="btn-gold" onclick="goCheckout()">Proceed to Checkout</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== โหลดตะกร้าแบบโปร =====
+function loadCart(){
+  const container = document.getElementById("cart-items");
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  container.innerHTML = "";
+  let total = 0;
+
+  cart.forEach((item,index)=>{
+    total += item.price * (item.qty || 1);
+
+    container.innerHTML += `
+      <div class="cart-item">
+        <div class="cart-left">
+          <img src="${item.image}">
+          <div>
+            <h3>${item.name}</h3>
+            <p>฿${item.price.toLocaleString()}</p>
+
+            <div class="qty-control">
+              <button onclick="changeQty(${index}, -1)">-</button>
+              <span>${item.qty || 1}</span>
+              <button onclick="changeQty(${index}, 1)">+</button>
+            </div>
+
+            <p style="margin-top:10px;">
+              Subtotal: ฿${((item.price)*(item.qty||1)).toLocaleString()}
+            </p>
+
+            <button class="btn-gold" onclick="removeFromCart(${index})">Remove</button>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+
+  document.getElementById("total-price").innerText =
+    "Total: ฿" + total.toLocaleString();
+
+  document.getElementById("cart-count-badge").innerText = cart.length;
+}
+
+// ===== เพิ่มลดจำนวน =====
+function changeQty(index, amount){
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart[index].qty = (cart[index].qty || 1) + amount;
+
+  if(cart[index].qty <= 0){
+    cart.splice(index,1);
+  }
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+  loadCart();
+}
+
+// ===== ลบสินค้า =====
+function removeFromCart(index){
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart.splice(index,1);
+  localStorage.setItem("cart", JSON.stringify(cart));
+  loadCart();
+}
+
+// ===== ล้างตะกร้า =====
+function clearCart(){
+  localStorage.removeItem("cart");
+  loadCart();
+}
+
+// ===== ไปหน้า checkout =====
+function goCheckout(){
+  window.location.href = "checkout.html";
+}
+
+document.addEventListener("DOMContentLoaded", loadCart);
+</script>
+
+</body>
+</html>
